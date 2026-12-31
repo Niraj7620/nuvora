@@ -1,22 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --brand: #0f766e;
-  /* deep teal — swap to any color you like! */
-  --brand-hover: #115e59;
-  --accent: #f59e0b;
-  /* warm amber for ratings/highlights */
-  --bg: #f8fafc;
+  --brand: #563c5c;
+  /* dusty plum */
+  --brand-hover: #422d47;
+  /* deeper plum */
+  --accent: #c88a3b;
+  /* muted bronze-gold */
+  --bg: #f6f3f6;
+  /* soft warm plum-tinted white */
 }
 
 @theme inline {
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-accent: var(--accent);
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, serif;
 }
 
 html,
 body {
   background-color: var(--bg);
-  color: #0f172a;
+  color: #1f1a24;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  font-family: var(--font-lora), Georgia, serif;
+  letter-spacing: -0.02em;
 }

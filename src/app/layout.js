@@ -1,37 +1,36 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Lora } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import StoreProvider from "@/store/StoreProvider";
 import Footer from "@/components/Footer";
+import StoreProvider from "@/store/StoreProvider";
 
-const geistSans = Geist({
-    variable: "--font-geist-sans",
+const dmSans = DM_Sans({
     subsets: ["latin"],
+    weight: ["400", "500", "600", "700"],
+    variable: "--font-dm-sans",
 });
 
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
+const lora = Lora({
     subsets: ["latin"],
+    weight: ["500", "600", "700"],
+    variable: "--font-lora",
 });
 
 export const metadata = {
-    title: "Nuvora — Online Course Platform",
+    title: {
+        default: "Nuvora — Online Course Platform",
+        template: "%s | Nuvora",
+    },
     description: "Browse, enroll in, and manage online courses.",
 };
 
 export default function RootLayout({ children }) {
     return (
-        <html
-            lang="en"
-            className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-        >
-
-            <body className="min-h-full flex flex-col">
+        <html lang="en" className={`${dmSans.variable} ${lora.variable}`}>
+            <body className="min-h-screen flex flex-col">
                 <StoreProvider>
                     <Navbar />
-                    <main className="flex-1">
-                        {children}
-                    </main>
+                    <main className="flex-1">{children}</main>
                     <Footer />
                 </StoreProvider>
             </body>

@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useSelector } from "react-redux";
-import { BookOpen, Search, Star, Users } from "lucide-react";
-import { getInitials } from "@/data/mockData";
+import { ArrowUpRight, BookOpen, Search, Star, Users } from "lucide-react";
 
 export default function InstructorsPage() {
     const { instructors, courses } = useSelector((state) => state.catalog);
@@ -19,31 +18,33 @@ export default function InstructorsPage() {
 
     return (
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+            {/* Header */}
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-brand">
-                        Our Teachers
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand">
+                        Our Faculty
                     </p>
-                    <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">
-                        Instructors
+                    <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                        Meet the Instructors
                     </h1>
-                    <p className="mt-1 text-sm text-slate-600">
-                        Learn directly from engineers, designers, and domain experts.
+                    <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate-600">
+                        Learn directly from practicing engineers, designers, and mentors behind Nuvora.
                     </p>
                 </div>
 
                 <div className="relative w-full sm:w-72">
-                    <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                    <Search className="pointer-events-none absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
                     <input
                         type="text"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Search by name or skill..."
-                        className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm focus:border-brand focus:outline-none"
+                        className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-10 pr-3.5 text-sm shadow-sm focus:border-brand focus:outline-none"
                     />
                 </div>
             </div>
 
+            {/* Editorial Portrait Grid */}
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {filtered.map((inst) => {
                     const courseCount = courses.filter(
@@ -54,46 +55,66 @@ export default function InstructorsPage() {
                         <Link
                             key={inst.id}
                             href={`/instructors/${inst.id}`}
-                            className="group flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md"
+                            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg hover:shadow-slate-900/5"
                         >
-                            <span
-                                className={`flex h-16 w-16 items-center justify-center rounded-2xl text-xl font-extrabold text-white ${inst.avatarColor}`}
-                            >
-                                {getInitials(inst.name)}
-                            </span>
+                            {/* Soft Portrait Frame */}
+                            <div className="relative aspect-[4/4] w-full overflow-hidden bg-[#f1ecf1]">
+                                <img
+                                    src={inst.image}
+                                    alt={inst.name}
+                                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                                />
+                                {/* Subtle bottom vignette so rating pill sits calmly */}
+                                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/20 to-transparent" />
 
-                            <h2 className="mt-4 text-base font-bold text-slate-900 group-hover:text-brand">
-                                {inst.name}
-                            </h2>
-                            <p className="mt-0.5 text-xs font-semibold text-brand">{inst.title}</p>
-                            <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-slate-500">
-                                {inst.bio}
-                            </p>
-
-                            <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-                                {(inst.expertise || []).slice(0, 3).map((skill) => (
-                                    <span
-                                        key={skill}
-                                        className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600"
-                                    >
-                                        {skill}
-                                    </span>
-                                ))}
-                            </div>
-
-                            <div className="mt-auto pt-4 flex w-full items-center justify-around border-t border-slate-100 text-xs font-semibold text-slate-600">
-                                <span className="inline-flex items-center gap-1 text-amber-600">
-                                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-slate-800 shadow-sm backdrop-blur-sm">
+                                    <Star className="h-3.5 w-3.5 fill-accent text-accent" />
                                     {inst.rating}
                                 </span>
-                                <span className="inline-flex items-center gap-1">
-                                    <Users className="h-3.5 w-3.5 text-slate-400" />
-                                    {inst.studentsCount.toLocaleString()}
+
+                                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-700 opacity-0 shadow-sm backdrop-blur-sm transition-all duration-200 group-hover:opacity-100 group-hover:text-brand">
+                                    <ArrowUpRight className="h-4 w-4" />
                                 </span>
-                                <span className="inline-flex items-center gap-1">
-                                    <BookOpen className="h-3.5 w-3.5 text-slate-400" />
-                                    {courseCount}
-                                </span>
+                            </div>
+
+                            {/* Clean Left-Aligned Body */}
+                            <div className="flex flex-1 flex-col p-5">
+                                <h2 className="text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-brand">
+                                    {inst.name}
+                                </h2>
+                                <p className="mt-0.5 text-xs font-semibold text-brand">
+                                    {inst.title}
+                                </p>
+
+                                <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                                    {inst.bio}
+                                </p>
+
+                                {/* Subtle hairline skill tags */}
+                                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                                    {(inst.expertise || []).slice(0, 3).map((skill) => (
+                                        <span
+                                            key={skill}
+                                            className="rounded-md border border-slate-200/80 bg-slate-50/70 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                                        >
+                                            {skill}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                {/* Bottom meta row locked cleanly */}
+                                <div className="mt-auto pt-4">
+                                    <div className="flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs font-medium text-slate-500">
+                                        <span className="inline-flex items-center gap-1.5">
+                                            <Users className="h-3.5 w-3.5 text-slate-400" />
+                                            {inst.studentsCount.toLocaleString()} students
+                                        </span>
+                                        <span className="inline-flex items-center gap-1.5">
+                                            <BookOpen className="h-3.5 w-3.5 text-slate-400" />
+                                            {courseCount} {courseCount === 1 ? "course" : "courses"}
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </Link>
                     );

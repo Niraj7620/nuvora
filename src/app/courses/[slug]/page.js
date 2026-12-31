@@ -16,7 +16,7 @@ import {
     Users,
 } from "lucide-react";
 import { addEnrollment, addToCart } from "@/store/slices/learningSlice";
-import { formatPrice, getInitials } from "@/data/mockData";
+import { formatPrice } from "@/data/mockData";
 
 function CourseDetailContent() {
     const { slug } = useParams();
@@ -193,11 +193,11 @@ function CourseDetailContent() {
                             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                                 <h2 className="text-xl font-extrabold text-slate-900">Instructor</h2>
                                 <Link href={`/instructors/${instructor.id}`} className="mt-4 flex items-start gap-4 group">
-                                    <span
-                                        className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold text-white ${instructor.avatarColor}`}
-                                    >
-                                        {getInitials(instructor.name)}
-                                    </span>
+                                    <img
+                                        src={instructor.image}
+                                        alt={instructor.name}
+                                        className="h-14 w-14 shrink-0 rounded-2xl object-cover object-top shadow-sm"
+                                    />
                                     <div>
                                         <h3 className="text-base font-bold text-slate-900 group-hover:text-brand">
                                             {instructor.name}

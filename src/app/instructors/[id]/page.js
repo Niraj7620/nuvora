@@ -6,7 +6,6 @@ import { useParams } from "next/navigation";
 import { useSelector } from "react-redux";
 import { ArrowLeft, BookOpen, Mail, Star, Users } from "lucide-react";
 import CourseCard from "@/components/CourseCard";
-import { getInitials } from "@/data/mockData";
 
 function InstructorDetailContent() {
     const { id } = useParams();
@@ -44,11 +43,11 @@ function InstructorDetailContent() {
             {/* Profile Header */}
             <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-                    <span
-                        className={`flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl text-3xl font-extrabold text-white ${instructor.avatarColor}`}
-                    >
-                        {getInitials(instructor.name)}
-                    </span>
+                    <img
+                        src={instructor.image}
+                        alt={instructor.name}
+                        className="h-24 w-24 shrink-0 rounded-3xl object-cover object-top shadow-sm"
+                    />
 
                     <div className="flex-1">
                         <h1 className="text-3xl font-extrabold text-slate-900">{instructor.name}</h1>

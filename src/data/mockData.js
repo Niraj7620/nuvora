@@ -85,6 +85,7 @@ export const INITIAL_CATEGORIES = [
 export const INITIAL_INSTRUCTORS = [
     {
         id: "inst-1",
+        image: "/images/instructors/maya.jpg",
         userId: "u2",
         name: "Maya Lin",
         title: "Staff Frontend Engineer",
@@ -97,6 +98,7 @@ export const INITIAL_INSTRUCTORS = [
     },
     {
         id: "inst-2",
+        image: "/images/instructors/daniel.jpg",
         userId: null,
         name: "Daniel Okafor",
         title: "Lead ML Engineer",
@@ -109,6 +111,7 @@ export const INITIAL_INSTRUCTORS = [
     },
     {
         id: "inst-3",
+        image: "/images/instructors/sofia.jpg",
         userId: null,
         name: "Sofia Reyes",
         title: "Principal Product Designer",
@@ -121,6 +124,7 @@ export const INITIAL_INSTRUCTORS = [
     },
     {
         id: "inst-4",
+        image: "/images/instructors/rohan.jpg",
         userId: null,
         name: "Rohan Verma",
         title: "Cloud & DevOps Architect",

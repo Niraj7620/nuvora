@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import { ArrowRight, BookOpen, Search, ShieldCheck, Sparkles, Star, Users } from "lucide-react";
 import CourseCard from "@/components/CourseCard";
-import { getInitials } from "@/data/mockData";
 
 export default function HomePage() {
   const router = useRouter();
@@ -225,11 +224,11 @@ export default function HomePage() {
                 href={`/instructors/${inst.id}`}
                 className="flex flex-col items-center rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center transition-all hover:border-brand/40 hover:bg-white hover:shadow-md"
               >
-                <span
-                  className={`flex h-16 w-16 items-center justify-center rounded-2xl text-xl font-extrabold text-white ${inst.avatarColor}`}
-                >
-                  {getInitials(inst.name)}
-                </span>
+                <img
+                  src={inst.image}
+                  alt={inst.name}
+                  className="h-16 w-16 rounded-2xl object-cover object-top shadow-sm"
+                />
                 <h3 className="mt-4 font-bold text-slate-900">{inst.name}</h3>
                 <p className="mt-0.5 text-xs font-semibold text-brand">{inst.title}</p>
                 <p className="mt-2 line-clamp-2 text-xs text-slate-500">{inst.bio}</p>
